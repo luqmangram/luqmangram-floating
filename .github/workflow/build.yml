@@ -13,13 +13,11 @@ jobs:
           distribution: 'temurin'
       - name: Unzip project
         run: |
-          ls *.zip
           unzip -q *.zip
-          ls -R | head -n 100
+          ls
       - name: Find and Build APK
         run: |
           PROJECT_DIR=$(find . -name "gradlew" -exec dirname {} \; | head -n 1)
-          echo "Project di: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
