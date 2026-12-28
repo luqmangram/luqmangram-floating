@@ -11,23 +11,20 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Unzip and Find Project
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+      - name: Unzip Project
         run: |
-          ls -la
           unzip -o -q *.zip
-          echo "=== ISI SETELAH UNZIP ==="
-          ls -la
-          find . -maxdepth 3 -name "gradlew" -o -name "settings.gradle*" | head -n 20
+          ls -la LuqmanGramFloating
       - name: Build APK
         run: |
-          PROJECT_DIR=$(find . -name "gradlew" | head -n 1 | xargs dirname)
-          echo "Project dir: $PROJECT_DIR"
-          cd "$PROJECT_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          cd LuqmanGramFloating
+          gradle assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v5
         with:
           name: LuqmanGram-APK
           path: "**/app-debug.apk"
-          if-no-files-found: error
