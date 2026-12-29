@@ -27,12 +27,12 @@ jobs:
           for f in *.zip; do echo "Unzip $f"; unzip -o -q "$f"; done
           echo "=== ISI ROOT ==="
           ls -la
-          echo "=== ISI vaxos/android_project ==="
-          ls -la vaxos/android_project
+          echo "=== ISI gtw/android_project ==="
+          ls -la gtw/android_project
 
       - name: Build APK
         run: |
-          cd vaxos/android_project
+          cd gtw/android_project
           gradle assembleDebug --stacktrace
 
       - name: Upload APK
