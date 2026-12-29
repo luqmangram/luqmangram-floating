@@ -15,14 +15,27 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
-      - name: Unzip Project
+      - name: Unzip All
         run: |
-          unzip -o -q *.zip
+          unzip -o -q LuqmanGram-com.luqman.gram-Fixed.zip
+          unzip -o -q gtw.zip
+          echo "=== ISI ROOT ==="
+          ls -la
+          echo "=== ISI PROJECT ==="
           ls -la LuqmanGramFloating
+          echo "=== CARI GRADLEW ==="
+          find . -maxdepth 3 -name "gradlew*"
       - name: Build APK
         run: |
-          cd LuqmanGramFloating
-          gradle assembleDebug --stacktrace
+          # Kalau gradlew dari gtw.zip ada di luar, pindahin ke dalam project
+          if [ -f ./gradlew ]; then cp ./gradlew ./LuqmanGramFloating/gradlew; fi
+          if [ -d ./gradle ]; then cp -r ./gradle ./LuqmanGramFloating/; fi
+          # Cari folder yang ada gradlew-nya
+          PROJECT_DIR=$(find . -name "gradlew" | head -n 1 | xargs dirname)
+          echo "Project dir: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v5
         with:
