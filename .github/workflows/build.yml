@@ -1,5 +1,6 @@
-name: Build APK
+name: Build APKname: Build APK
 on:
+  push:
   workflow_dispatch:
 jobs:
   build:
@@ -17,23 +18,17 @@ jobs:
           gradle-version: '8.5'
       - name: Unzip All
         run: |
-          unzip -o -q LuqmanGram-com.luqman.gram-Fixed.zip
-          unzip -o -q gtw.zip
+          ls -la *.zip
+          for f in *.zip; do echo "Unzip $f"; unzip -o -q "$f"; done
           echo "=== ISI ROOT ==="
           ls -la
-          echo "=== ISI PROJECT ==="
-          ls -la LuqmanGramFloating
-          echo "=== CARI GRADLEW ==="
-          find . -maxdepth 3 -name "gradlew*"
+          echo "=== ISI android_project ==="
+          ls -la android_project
       - name: Build APK
         run: |
-          # Kalau gradlew dari gtw.zip ada di luar, pindahin ke dalam project
-          if [ -f ./gradlew ]; then cp ./gradlew ./LuqmanGramFloating/gradlew; fi
-          if [ -d ./gradle ]; then cp -r ./gradle ./LuqmanGramFloating/; fi
-          # Cari folder yang ada gradlew-nya
-          PROJECT_DIR=$(find . -name "gradlew" | head -n 1 | xargs dirname)
-          echo "Project dir: $PROJECT_DIR"
-          cd "$PROJECT_DIR"
+          if [ -f ./gradlew ]; then cp ./gradlew ./android_project/gradlew; fi
+          if [ -d ./gradle ]; then cp -r ./gradle ./android_project/; fi
+          cd android_project
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
       - name: Upload APK
